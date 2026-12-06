@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:8.0
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: shop_in_telegram
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  bot:
+    build: .
+    restart: always
+    depends_on:
+      - db
+    volumes:
+      - ./bot/settings.toml:/app/bot/settings.toml
+
+volumes:
+  mysql_data:
